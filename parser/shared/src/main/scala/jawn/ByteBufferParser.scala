@@ -54,6 +54,11 @@ final class ByteBufferParser[J](src: ByteBuffer) extends SyncParser[J] with Byte
   final protected[this] def at(i: Int): Char = src.get(i + start).toChar
 
   final protected[this] def at(i: Int, k: Int): CharSequence = {
+    // Check the range up front so that reading past the end of the input is reported as an
+    // IndexOutOfBoundsException (which the parser turns into an IncompleteParseException) instead of a
+    // BufferUnderflowException, and so that a failed read can't leave the buffer's position moved.
+    if (i < 0 || k > limit || i > k)
+      throw new IndexOutOfBoundsException(s"range [$i, $k) is outside the input (length $limit)")
     val len = k - i
     val arr = new Array[Byte](len)
     (src: Buffer).position(i + start)
