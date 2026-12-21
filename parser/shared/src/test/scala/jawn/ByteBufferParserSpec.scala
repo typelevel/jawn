@@ -31,14 +31,13 @@ class ByteBufferParserSpec extends Properties("ByteBufferParserSpec") {
   private def parse(s: String): Try[Unit] =
     Parser.parseFromByteBuffer(ByteBuffer.wrap(s.getBytes("UTF-8")))(Facade.NullFacade)
 
-  property("truncated unicode escape is an IncompleteParseException") = {
+  property("truncated unicode escape is an IncompleteParseException") =
     List("\"\\u", "\"\\u0", "\"\\u00", "\"\\u000").forall { s =>
       parse(s) match {
         case Failure(_: IncompleteParseException) => true
         case _ => false
       }
     }
-  }
 
   property("truncated multi-byte UTF-8 sequence in an escaped string is an IncompleteParseException") = {
     val bytes = "\"\\n\u20ac".getBytes("UTF-8").dropRight(1)
@@ -48,12 +47,11 @@ class ByteBufferParserSpec extends Properties("ByteBufferParserSpec") {
     }
   }
 
-  property("parsing agrees with the byte array parser on truncated input") = {
+  property("parsing agrees with the byte array parser on truncated input") =
     List("\"\\u", "\"\\u12", "\"\\n\u00e9", "[\"\\u", "{\"a\":\"\\u00").forall { s =>
       val bytes = s.getBytes("UTF-8")
       val bb = Parser.parseFromByteBuffer(ByteBuffer.wrap(bytes))(Facade.NullFacade)
       val ba = Parser.parseFromByteArray(bytes)(Facade.NullFacade)
       bb.isFailure && ba.isFailure && bb.failed.get.getClass == ba.failed.get.getClass
     }
-  }
 }
