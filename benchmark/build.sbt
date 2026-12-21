@@ -5,7 +5,7 @@ run / javaOptions += "-Xmx6G"
 libraryDependencies ++= {
   if (scalaBinaryVersion.value.startsWith("2.12"))
     Seq(
-      "io.github.argonaut-io" %% "argonaut" % "6.3.13",
+      "io.github.argonaut-io" %% "argonaut" % "6.3.14",
       "io.github.json4s" %% "json4s-native" % "4.1.1",
       "io.github.json4s" %% "json4s-jackson" % "4.1.1",
       "org.playframework" %% "play-json" % "3.0.6",
@@ -14,8 +14,8 @@ libraryDependencies ++= {
       "io.spray" %% "spray-json" % "1.3.6",
       "org.parboiled" %% "parboiled" % "2.5.1",
       "com.fasterxml.jackson.core" % "jackson-annotations" % "2.23",
-      "com.fasterxml.jackson.core" % "jackson-core" % "2.22.4",
-      "com.fasterxml.jackson.core" % "jackson-databind" % "2.23.0",
+      "com.fasterxml.jackson.core" % "jackson-core" % "2.23.1",
+      "com.fasterxml.jackson.core" % "jackson-databind" % "2.23.1",
       "com.google.code.gson" % "gson" % "2.15.0"
     )
   else Nil
